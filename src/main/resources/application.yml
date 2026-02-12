@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: sboot-microservice-langchain4j
+
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: demo
+      model-name: gpt-4o-mini
+      log-requests: true
+      log-responses: true
