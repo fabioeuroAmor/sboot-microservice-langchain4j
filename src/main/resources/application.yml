@@ -2,6 +2,14 @@ spring:
   application:
     name: sboot-microservice-langchain4j
 
+  datasource:
+    hikari:
+      connectionTimeout: 20000
+      maximumPoolSize: 5
+    url: jdbc:postgresql://localhost:5432/mcpserve
+    username: postgres
+    password: postgres
+
 langchain4j:
   open-ai:
     chat-model:
