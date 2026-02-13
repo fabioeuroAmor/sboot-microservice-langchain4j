@@ -1,7 +1,11 @@
 package br.com.ati.domain;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter
+@Setter
 @Entity
 @Table(name = "seller_account")
 public  class SellerAccount {
@@ -25,4 +29,7 @@ public  class SellerAccount {
 
     @Column(name = "status")
     private Integer status;
+
+    @Column(name = "sales")
+    private Double sales;
 }
