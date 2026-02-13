@@ -31,29 +31,11 @@ public class LangChainController {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
 
-//    public LangChainController(SellerAccountService sellerAccountService) {
-//        this.sellerAccountService = sellerAccountService;
-//    }
+    @PostMapping("/chat-bot")
+    public String chatBot(@RequestBody String message) {
+        return chatLanguageModel.generate(message);
+    }
 
-//    public LangChainController(SellerAccountService sellerAccountService) {
-//        this.sellerAccountService = sellerAccountService;
-//    }
-
-//    @PostMapping("/chat-bot")
-//    public String chatBot(@RequestBody String message) {
-//        return chatLanguageModel.generate(message);
-//    }
-//
-//    @PostMapping("/assistant")
-//    public String assistant(@RequestBody String message, @RequestParam(value = "name", required = true) String name) {
-//
-//        //return assistant.chat(message);
-//
-//        List<SellerAccountDto> pergunta = sellerAccountService.findByName(name, message);
-//
-//
-//        return assistant.chat(pergunta);  // Passa o objeto direto!
-//    }
 
     @PostMapping("/assistant")
     public String assistant(@RequestBody String message,
@@ -62,6 +44,29 @@ public class LangChainController {
         try {
             // Busca a lista de vendedores
             List<SellerAccountDto> vendedores = sellerAccountService.findByName(name, message);
+
+            // Converte a lista para JSON formatado
+            String jsonVendedores = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(vendedores);
+
+            log.info("Enviando {} vendedores para o assistente", vendedores.size());
+            log.debug("JSON enviado: {}", jsonVendedores);
+
+            // Envia o JSON como string para o assistente
+            return assistant.chat(jsonVendedores);
+
+        } catch (Exception e) {
+            log.error("Erro ao processar requisição", e);
+            return "Erro ao processar os dados: " + e.getMessage();
+        }
+    }
+
+
+    @PostMapping("/assistant/all")
+    public String assistantAll(@RequestBody String message) {
+
+        try {
+            // Busca a lista de vendedores
+            List<SellerAccountDto> vendedores = sellerAccountService.findAll(message);
 
             // Converte a lista para JSON formatado
             String jsonVendedores = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(vendedores);

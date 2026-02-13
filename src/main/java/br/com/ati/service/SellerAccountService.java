@@ -25,19 +25,6 @@ public class SellerAccountService {
         this.modelMapper = modelMapper;
     }
 
-
-//    public List<SellerAccountDto> findByName (String name)  throws NegocioException {
-//
-//        try {
-//            List<SellerAccount> sellerAccount =  sellerAccountRepository.findByName(name);
-//
-//        }catch (Exception e){
-//            throw new BDException(e.getMessage());
-//        }
-//
-//        return null;
-//    }
-
     public List<SellerAccountDto> findByName(String name, String message) throws NegocioException {
         try {
             List<SellerAccount> sellerAccount = sellerAccountRepository.findByName(name);
@@ -54,6 +41,27 @@ public class SellerAccountService {
         } catch (Exception e) {
             throw new BDException(e.getMessage());
         }
+    }
+
+
+    public List<SellerAccountDto> findAll(String message){
+
+        try {
+            List<SellerAccount> sellerAccount = sellerAccountRepository.findAll();
+
+            // Transformar List<SellerAccount> em List<SellerAccountDto> e setar a mensagem
+            return sellerAccount.stream()
+                    .map(account -> {
+                        SellerAccountDto dto = modelMapper.map(account, SellerAccountDto.class);
+                        dto.setMessage(message); // Setar a mensagem em cada DTO
+                        return dto;
+                    })
+                    .collect(Collectors.toList());
+
+        } catch (Exception e) {
+            throw new BDException(e.getMessage());
+        }
+
     }
 
 
